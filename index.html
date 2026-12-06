@@ -9,6 +9,7 @@
 <meta property="og:description" content="Reliable supply, practical knowledge, smart technology and a healthy mind, through one relationship.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skmp.asrdistributors.com.au/">
+<meta property="og:url" content="https://skmp.asrdistributors.com.au/">
 <meta name="theme-color" content="#01122C">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -166,15 +167,42 @@ img,svg{display:block}
 .steps li.on span em{padding-top:6px}
 .ring{position:relative;width:100%;max-width:620px;justify-self:center;aspect-ratio:1}
 .ring svg{width:100%;height:100%;overflow:visible}
-.ring .lnk{stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1),opacity .4s,stroke .4s}
-.ring .lnk.done{stroke-dashoffset:0;opacity:.16}
-.ring .lnk.on{stroke-dashoffset:0;opacity:1;stroke:var(--orange);stroke-width:3.5}
-.ring .nd circle{fill:var(--ink);stroke:#5B6B88;stroke-width:2.5;transition:fill .35s,stroke .35s,r .35s}
-.ring .nd text{fill:#A9B6CE;font:600 15px var(--body);transition:fill .35s}
-.ring .nd.on circle{fill:var(--orange);stroke:var(--orange)}
+.together .stage{background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.6px);background-size:30px 30px}
+.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:clamp(18px,3.4vh,36px)}
+.bar i{display:block;height:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#4C8DFF,#FF9A2E,#2FD463)}
+.steps li{cursor:pointer}
+.ring .orb{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.2;stroke-dasharray:2 11;transform-origin:300px 300px;animation:spin 90s linear infinite}
+.ring .orb.b{stroke-dasharray:1 8;stroke:rgba(255,255,255,.14);animation-duration:60s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring .lnk,.ring .glw{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.ring .lnk{stroke-width:3}
+.ring .glw{stroke-width:14}
+.ring .lnk.done{stroke-dashoffset:0;opacity:.22}
+.ring .lnk.on{stroke-dashoffset:0;opacity:1}
+.ring .glw.on{stroke-dashoffset:0;opacity:.2}
+.ring .flow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:.03 .97;opacity:0;transition:opacity .3s}
+.ring .flow.on{opacity:.95;transition-delay:.6s;animation:flow 1.8s linear infinite}
+.ring .flow.rev.on{animation-direction:reverse;animation-delay:-.9s}
+@keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ring .nd{cursor:pointer}
+.ring .nd .wrap{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s cubic-bezier(.2,1.5,.4,1)}
+.ring.live .nd .wrap{transform:none}
+.ring .nd .disc{fill:#0A1E42;stroke:rgba(255,255,255,.24);stroke-width:1.5;transition:fill .4s,stroke .4s}
+.ring .nd .ico{color:var(--c);transition:color .4s}
+.ring .nd .ico *{fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.ring .nd .halo{fill:none;stroke:var(--c);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.ring .nd text{fill:#A9B6CE;font:600 16px var(--body);transition:fill .35s}
+.ring .nd:hover .disc{stroke:var(--c)}
+.ring .nd.on .disc{fill:var(--c);stroke:var(--c)}
+.ring .nd.on .ico{color:#01122C}
 .ring .nd.on text{fill:#fff}
-.ring .core{fill:#fff;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em}
-.ring .core-s{fill:#A9B6CE;font:500 12px var(--body);letter-spacing:.2em}
+.ring .nd.on .halo{animation:halo 1.9s ease-out infinite}
+@keyframes halo{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
+.ring .core{transform-box:fill-box;transform-origin:center}
+.ring .core.bump{animation:bump .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes bump{40%{transform:scale(1.1)}}
+.ring .core .cd{fill:#0A1E42;stroke:rgba(255,255,255,.2);stroke-width:1.5}
+.ring .core text{fill:#fff;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
 @media (max-width:860px){
   .together .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:8px;padding-top:86px}
   .together .intro{display:none}
@@ -183,7 +211,7 @@ img,svg{display:block}
   .steps li.on{opacity:1}
   .steps li span{grid-template-rows:1fr}
   .ring{max-width:min(92vw,46svh);align-self:center}
-  .ring .nd text{font-size:17px}
+  .ring .nd text{font-size:19px}
 }
 
 /* ---------- values ---------- */
@@ -230,7 +258,7 @@ img,svg{display:block}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .scroll-cue::before{animation:none}
+  .scroll-cue::before,.ring .orb,.ring .flow.on,.ring .nd.on .halo,.ring .core.bump{animation:none}
   *{transition-duration:.01s!important}
 }
 </style>
@@ -388,6 +416,7 @@ img,svg{display:block}
     <div>
       <h2 class="display">Every division draws on the others.</h2>
       <p class="intro">So a client gets more than one service.</p>
+      <div class="bar" id="togBar"><i></i></div>
       <ol class="steps" id="steps">
         <li><b>AI &amp; Software to every division</b><span><em>AI tools and automation make ordering, learning, training and support faster across the group.</em></span></li>
         <li><b>Training and Education, both ways</b><span><em>Workshops turn into longer programs, and programs open doors to workshops.</em></span></li>
@@ -395,7 +424,7 @@ img,svg{display:block}
         <li><b>Procurement and ASR Distributors, both ways</b><span><em>Global sourcing widens the range ASR supplies, and ASR's customers can tap SKMP Procurement for larger projects.</em></span></li>
       </ol>
     </div>
-    <div class="ring" aria-hidden="true"><svg id="ringSvg" viewBox="0 0 600 600"></svg></div>
+    <div class="ring" id="ring" aria-hidden="true"><svg id="ringSvg" viewBox="0 0 600 600"></svg></div>
   </div>
 </section>
 
@@ -601,34 +630,61 @@ function renderPanels(){
   });
 }
 
-/* ---- together ring ---- */
-var tog=document.getElementById("together"),ring=document.getElementById("ringSvg"),stepEls=[].slice.call(document.querySelectorAll("#steps li"));
-var names=["AI & Software","Education","Training","Mental Health","ASR","Procurement"],R=205,C=300,pos=[];
+/* ---- together: orbit of six divisions, links draw and pulse step by step ---- */
+var tog=document.getElementById("together"),ringBox=document.getElementById("ring"),ring=document.getElementById("ringSvg"),togBar=document.getElementById("togBar");
+var stepEls=[].slice.call(document.querySelectorAll("#steps li"));
+var names=["AI & Software","Education","Training","Mental Health","ASR","Procurement"],ids=["ai","education","training","mental-health","asr","procurement"];
+var tint=["#FF9A2E","#2FD463","#2FD463","#2FD463","#4C8DFF","#4C8DFF"],R=205,C=300,pos=[];
 names.forEach(function(_,i){var a=(-90+i*60)*Math.PI/180;pos.push([C+R*Math.cos(a),C+R*Math.sin(a)])});
-var linkDefs=[[0,[[0,1],[0,2],[0,3],[0,4],[0,5]]],[1,[[2,1]]],[2,[[3,1],[3,2]]],[3,[[5,4]]]],links=[];
-linkDefs.forEach(function(s){s[1].forEach(function(pr){
-  var a=pos[pr[0]],b=pos[pr[1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,k=.22;
-  var l=el("path",{class:"lnk",pathLength:1,d:"M"+a[0]+" "+a[1]+"Q"+lerp(mx,C,k)+" "+lerp(my,C,k)+" "+b[0]+" "+b[1]},ring);
-  links.push({step:s[0],el:l,ends:pr});
-})});
-el("text",{class:"core",x:C,y:C+4,"text-anchor":"middle"},ring).textContent="SKMP";
-el("text",{class:"core-s",x:C,y:C+26,"text-anchor":"middle"},ring).textContent="ONE GROUP";
-var nd=names.map(function(n,i){
-  var g=el("g",{class:"nd"},ring),x=pos[i][0],y=pos[i][1];
-  el("circle",{cx:x,cy:y,r:11},g);
-  var dx=x-C,anchor=Math.abs(dx)<10?"middle":dx>0?"start":"end";
-  var tx=Math.abs(dx)<10?x:x+(dx>0?20:-20),ty=Math.abs(dx)<10?(y<C?y-24:y+36):y+5;
-  el("text",{x:tx,y:ty,"text-anchor":anchor},g).textContent=n;return g;
+var rdefs=el("defs",{},ring),rg=el("radialGradient",{id:"rglow"},rdefs);
+el("stop",{offset:0,"stop-color":"#2A5BD6","stop-opacity":.38},rg);el("stop",{offset:1,"stop-color":"#2A5BD6","stop-opacity":0},rg);
+el("circle",{cx:C,cy:C,r:290,fill:"url(#rglow)"},ring);
+el("circle",{class:"orb",cx:C,cy:C,r:R},ring);el("circle",{class:"orb b",cx:C,cy:C,r:112},ring);
+var linkG=el("g",{},ring),links=[];
+/* [step, from, to, bothWays] */
+[[0,0,1],[0,0,2],[0,0,3],[0,0,4],[0,0,5],[1,2,1,1],[2,3,1],[2,3,2],[3,5,4,1]].forEach(function(L,n){
+  var a=pos[L[1]],b=pos[L[2]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.abs(L[1]-L[2]);d=Math.min(d,6-d);
+  var cx,cy;
+  if(d===3){var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.sqrt(dx*dx+dy*dy);cx=C-dy/len*240;cy=C+dx/len*240}
+  else{var k=d===1?.3:-.06;cx=lerp(mx,C,k);cy=lerp(my,C,k)}
+  var dstr="M"+a[0].toFixed(1)+" "+a[1].toFixed(1)+"Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+b[0].toFixed(1)+" "+b[1].toFixed(1);
+  var g=el("linearGradient",{id:"lg"+n,gradientUnits:"userSpaceOnUse",x1:a[0],y1:a[1],x2:b[0],y2:b[1]},rdefs);
+  el("stop",{offset:0,"stop-color":tint[L[1]]},g);el("stop",{offset:1,"stop-color":tint[L[2]]},g);
+  var parts=[el("path",{class:"glw",pathLength:1,d:dstr,stroke:"url(#lg"+n+")"},linkG),el("path",{class:"lnk",pathLength:1,d:dstr,stroke:"url(#lg"+n+")"},linkG),el("path",{class:"flow",pathLength:1,d:dstr},linkG)];
+  if(L[3])parts.push(el("path",{class:"flow rev",pathLength:1,d:dstr},linkG));
+  links.push({step:L[0],parts:parts,ends:[L[1],L[2]]});
 });
+var core=el("g",{class:"core"},ring);
+el("circle",{class:"cd",cx:C,cy:C,r:66},core);
+var coreR=new Ribbon(core);coreR.render({cx:C,cy:C-13,w:50,h:52,lx:C,ly0:C,ly1:C,sw0:10.4,sw1:2},0,1);
+el("text",{x:C,y:C+39,"text-anchor":"middle"},core).textContent="SKMP";
+var nd=names.map(function(n,i){
+  var g=el("g",{class:"nd",style:"--c:"+tint[i]},ring),x=pos[i][0],y=pos[i][1];
+  var w=el("g",{class:"wrap",style:"transition-delay:"+(i*70)+"ms"},g);
+  el("circle",{class:"halo",cx:x,cy:y,r:30},w);el("circle",{class:"disc",cx:x,cy:y,r:30},w);
+  var ico=el("g",{class:"ico",transform:"translate("+(x-17)+","+(y-17)+") scale(.17)"},w),src=document.querySelector("#"+ids[i]+" .pic svg");
+  if(src)ico.innerHTML=src.innerHTML;
+  var dx=x-C,mid=Math.abs(dx)<10;
+  el("text",{x:mid?x:x+(dx>0?44:-44),y:mid?(y<C?y-44:y+58):y+6,"text-anchor":mid?"middle":dx>0?"start":"end"},g).textContent=n;
+  g.addEventListener("click",function(){for(var s=0;s<4;s++)if(links.some(function(l){return l.step===s&&l.ends.indexOf(i)>-1})){goStep(s);break}});
+  return g;
+});
+function goStep(s){scrollTo({top:tog.getBoundingClientRect().top+scrollY+(s+.5)/4*(tog.offsetHeight-innerHeight),behavior:reduce?"auto":"smooth"})}
+stepEls.forEach(function(li,s){li.addEventListener("click",function(){goStep(s)})});
 var curStep=-2;
 function renderTogether(p){
-  var r=tog.getBoundingClientRect(),step=r.top>innerHeight*.5?-1:Math.min(3,Math.floor(p*4));
-  if(reduce)step=Math.max(step,0);
+  var r=tog.getBoundingClientRect(),near=r.top<innerHeight*.55&&r.bottom>innerHeight*.3,step=near?Math.min(3,Math.floor(p*4)):-1;
+  if(reduce&&near)step=Math.max(step,0);
+  togBar.style.setProperty("--p",p.toFixed(3));
+  ringBox.classList.toggle("live",r.top<innerHeight*.75);
   if(step===curStep)return;curStep=step;
   stepEls.forEach(function(s,i){s.classList.toggle("on",i===step)});
   var act={};
-  links.forEach(function(l){l.el.classList.toggle("on",l.step===step);l.el.classList.toggle("done",l.step<step);if(l.step===step){act[l.ends[0]]=act[l.ends[1]]=1}});
+  links.forEach(function(l){var on=l.step===step,done=l.step<step;
+    l.parts.forEach(function(q){q.classList.toggle("on",on);q.classList.toggle("done",done)});
+    if(on)act[l.ends[0]]=act[l.ends[1]]=1});
   nd.forEach(function(g,i){g.classList.toggle("on",!!act[i])});
+  if(step>=0&&!reduce){core.classList.remove("bump");void core.getBoundingClientRect();core.classList.add("bump")}
 }
 
 /* ---- footer: the line folds back into the S ---- */
