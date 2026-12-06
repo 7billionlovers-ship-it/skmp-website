@@ -709,7 +709,8 @@ function renderTogether(p){
   if(reduce&&near)step=Math.max(step,0);
   togBar.style.setProperty("--p",p.toFixed(3));
   var live=r.top<vh*.8&&r.bottom>0;
-  if(live!==togLive){togLive=live;orbit.classList.toggle("live",live);if(live)spinGlobe()}
+  if(live!==togLive){togLive=live;orbit.classList.toggle("live",live)}
+  if(live)spinGlobe();
   if(step===curStep)return;curStep=step;
   stepEls.forEach(function(s,i){s.classList.toggle("on",i===step)});
   var S=ST[step]||{src:[],dst:[]};
@@ -730,25 +731,44 @@ var gcv=document.getElementById("globe"),gctx=gcv.getContext("2d"),LAND=[],gRun=
     var f=lat*Math.PI/180,cf=Math.cos(f),sf=Math.sin(f);
     for(k=0;k<n;k++)if(bits[k]==="1")LAND.push([cf,sf,(-180+360*k/n)*Math.PI/180]);
     lat-=3});})();
-function drawGlobe(t){
+var gRot=0,gLast=0,gDrawn=0;
+function drawGlobe(rot){
   var w=orbit.clientWidth,dpr=Math.min(devicePixelRatio||1,2),W=Math.round(w*dpr);
+  if(!W)return;
   if(gcv.width!==W){gcv.width=gcv.height=W}
-  var cx=W/2,R=W*.405,rot=t*.00022,tilt=.32,ct=Math.cos(tilt),st=Math.sin(tilt),sz=Math.max(1.4,W/330);
+  var cx=W/2,R=W*.405,tilt=.32,ct=Math.cos(tilt),st=Math.sin(tilt),sz=Math.max(1.4,W/330),i,k;
   gctx.clearRect(0,0,W,W);
-  var grd=gctx.createRadialGradient(cx,cx,R*.2,cx,cx,R);grd.addColorStop(0,"rgba(30,80,200,.0)");grd.addColorStop(.85,"rgba(40,100,230,.10)");grd.addColorStop(1,"rgba(90,160,255,.34)");
+  var grd=gctx.createRadialGradient(cx,cx,R*.2,cx,cx,R);grd.addColorStop(0,"rgba(30,80,200,0)");grd.addColorStop(.85,"rgba(40,100,230,.10)");grd.addColorStop(1,"rgba(90,160,255,.34)");
   gctx.fillStyle=grd;gctx.beginPath();gctx.arc(cx,cx,R,0,6.2832);gctx.fill();
   gctx.strokeStyle="rgba(120,180,255,.5)";gctx.lineWidth=dpr;gctx.stroke();
+  /* turning meridians, so the spin reads even when an ocean faces the front */
+  gctx.strokeStyle="rgba(120,180,255,.16)";gctx.lineWidth=dpr;
+  for(k=0;k<12;k++){var lam=rot+k*Math.PI/6,sl=Math.sin(lam),cl=Math.cos(lam),pen=false;gctx.beginPath();
+    for(i=-9;i<=9;i++){var f=i*Math.PI/18,cf=Math.cos(f),x=cf*sl,y=Math.sin(f),z=cf*cl,y2=y*ct-z*st,z2=y*st+z*ct;
+      if(z2<=0){pen=false;continue}
+      if(pen)gctx.lineTo(cx+x*R,cx-y2*R);else{gctx.moveTo(cx+x*R,cx-y2*R);pen=true}}
+    gctx.stroke()}
   var buckets=[[],[],[]];
-  for(var i=0;i<LAND.length;i++){var d=LAND[i],l=d[2]+rot,x=d[0]*Math.sin(l),z=d[0]*Math.cos(l),y=d[1];
-    var y2=y*ct-z*st,z2=y*st+z*ct;if(z2<=0.02)continue;
-    buckets[z2>.66?2:z2>.33?1:0].push(cx+x*R,cx-y2*R)}
-  ["rgba(120,180,255,.3)","rgba(140,195,255,.6)","rgba(175,215,255,.95)"].forEach(function(c,b){gctx.fillStyle=c;var q=buckets[b];for(var k=0;k<q.length;k+=2)gctx.fillRect(q[k]-sz/2,q[k+1]-sz/2,sz,sz)});
+  for(i=0;i<LAND.length;i++){var d=LAND[i],l=d[2]+rot,lx=d[0]*Math.sin(l),lz=d[0]*Math.cos(l),ly=d[1];
+    var yy=ly*ct-lz*st,zz=ly*st+lz*ct;if(zz<=0.02)continue;
+    buckets[zz>.66?2:zz>.33?1:0].push(cx+lx*R,cx-yy*R)}
+  ["rgba(120,180,255,.3)","rgba(140,195,255,.6)","rgba(175,215,255,.95)"].forEach(function(c,bi){gctx.fillStyle=c;var q=buckets[bi];for(var j=0;j<q.length;j+=2)gctx.fillRect(q[j]-sz/2,q[j+1]-sz/2,sz,sz)});
+}
+/* the loop keeps its own clock and is restarted by a watchdog if the browser ever drops it */
+function globeTick(now){
+  if(!togLive||document.hidden){gRun=false;return}
+  requestAnimationFrame(globeTick);
+  var dt=now-gLast;if(dt<30)return;
+  gLast=now;gRot+=Math.min(dt,100)*.00032;gDrawn=performance.now();
+  try{drawGlobe(gRot)}catch(e){}
 }
 function spinGlobe(){
-  if(reduce){drawGlobe(40000);return}
-  if(gRun)return;gRun=true;
-  var last=0;(function f(now){if(!togLive){gRun=false;return}if(now-last>32){last=now;drawGlobe(now)}requestAnimationFrame(f)})(performance.now());
+  if(reduce){try{drawGlobe(.9)}catch(e){}return}
+  if(gRun&&performance.now()-gDrawn<600)return;
+  gRun=true;gLast=performance.now();gDrawn=gLast;requestAnimationFrame(globeTick);
 }
+setInterval(function(){if(togLive&&!document.hidden)spinGlobe()},1000);
+["visibilitychange","pageshow","focus","resize"].forEach(function(ev){addEventListener(ev,function(){if(togLive)spinGlobe()})});
 
 /* ---- footer: the line folds back into the S, then the real mark takes over ---- */
 var footR=new Ribbon(document.getElementById("footSvg")),footEl=document.getElementById("contact"),footImg=document.getElementById("footImg"),footSvg=document.getElementById("footSvg");
@@ -800,4 +820,4 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lay
 </body>
 </html>
 
-<!-- build 4 -->
+<!-- build 5 -->
