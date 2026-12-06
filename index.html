@@ -201,8 +201,12 @@ img,svg{display:block}
 .ring .core{transform-box:fill-box;transform-origin:center}
 .ring .core.bump{animation:bump .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes bump{40%{transform:scale(1.1)}}
-.ring .core .cd{fill:#0A1E42;stroke:rgba(255,255,255,.2);stroke-width:1.5}
-.ring .core text{fill:#fff;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.ring .core .cd{fill:#fff}
+.ring .core .cring{fill:none;stroke-width:4}
+.ring .core .cglow{fill:rgba(255,255,255,.1)}
+.ring .core text{fill:#01122C;font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:-.02em}
+.ring .core text.sub{font:600 10.5px var(--body);letter-spacing:.24em;fill:#51607A}
+.ring .spoke{stroke:rgba(255,255,255,.16);stroke-width:1.2;stroke-dasharray:3 6}
 @media (max-width:860px){
   .together .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:8px;padding-top:86px}
   .together .intro{display:none}
@@ -636,17 +640,19 @@ var stepEls=[].slice.call(document.querySelectorAll("#steps li"));
 var names=["AI & Software","Education","Training","Mental Health","ASR","Procurement"],ids=["ai","education","training","mental-health","asr","procurement"];
 var tint=["#FF9A2E","#2FD463","#2FD463","#2FD463","#4C8DFF","#4C8DFF"],R=205,C=300,pos=[];
 names.forEach(function(_,i){var a=(-90+i*60)*Math.PI/180;pos.push([C+R*Math.cos(a),C+R*Math.sin(a)])});
+if(innerWidth<860)ring.setAttribute("viewBox","-62 0 724 600");
 var rdefs=el("defs",{},ring),rg=el("radialGradient",{id:"rglow"},rdefs);
 el("stop",{offset:0,"stop-color":"#2A5BD6","stop-opacity":.38},rg);el("stop",{offset:1,"stop-color":"#2A5BD6","stop-opacity":0},rg);
 el("circle",{cx:C,cy:C,r:290,fill:"url(#rglow)"},ring);
-el("circle",{class:"orb",cx:C,cy:C,r:R},ring);el("circle",{class:"orb b",cx:C,cy:C,r:112},ring);
+el("circle",{class:"orb",cx:C,cy:C,r:R},ring);el("circle",{class:"orb b",cx:C,cy:C,r:128},ring);
+var spokeG=el("g",{},ring);pos.forEach(function(q){el("line",{class:"spoke",x1:C,y1:C,x2:q[0],y2:q[1]},spokeG)});
 var linkG=el("g",{},ring),links=[];
 /* [step, from, to, bothWays] */
 [[0,0,1],[0,0,2],[0,0,3],[0,0,4],[0,0,5],[1,2,1,1],[2,3,1],[2,3,2],[3,5,4,1]].forEach(function(L,n){
   var a=pos[L[1]],b=pos[L[2]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.abs(L[1]-L[2]);d=Math.min(d,6-d);
   var cx,cy;
-  if(d===3){var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.sqrt(dx*dx+dy*dy);cx=C-dy/len*240;cy=C+dx/len*240}
-  else{var k=d===1?.3:-.06;cx=lerp(mx,C,k);cy=lerp(my,C,k)}
+  if(d===3){var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.sqrt(dx*dx+dy*dy);cx=C-dy/len*262;cy=C+dx/len*262}
+  else{var k=d===1?.3:-.3;cx=lerp(mx,C,k);cy=lerp(my,C,k)}
   var dstr="M"+a[0].toFixed(1)+" "+a[1].toFixed(1)+"Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+b[0].toFixed(1)+" "+b[1].toFixed(1);
   var g=el("linearGradient",{id:"lg"+n,gradientUnits:"userSpaceOnUse",x1:a[0],y1:a[1],x2:b[0],y2:b[1]},rdefs);
   el("stop",{offset:0,"stop-color":tint[L[1]]},g);el("stop",{offset:1,"stop-color":tint[L[2]]},g);
@@ -655,9 +661,14 @@ var linkG=el("g",{},ring),links=[];
   links.push({step:L[0],parts:parts,ends:[L[1],L[2]]});
 });
 var core=el("g",{class:"core"},ring);
-el("circle",{class:"cd",cx:C,cy:C,r:66},core);
-var coreR=new Ribbon(core);coreR.render({cx:C,cy:C-13,w:50,h:52,lx:C,ly0:C,ly1:C,sw0:10.4,sw1:2},0,1);
-el("text",{x:C,y:C+39,"text-anchor":"middle"},core).textContent="SKMP";
+var cg=el("linearGradient",{id:"coreRing",x1:0,y1:0,x2:1,y2:1},rdefs);
+el("stop",{offset:0,"stop-color":"#4C8DFF"},cg);el("stop",{offset:.5,"stop-color":"#FF9A2E"},cg);el("stop",{offset:1,"stop-color":"#2FD463"},cg);
+el("circle",{class:"cglow",cx:C,cy:C,r:104},core);
+el("circle",{class:"cring",cx:C,cy:C,r:96,stroke:"url(#coreRing)"},core);
+el("circle",{class:"cd",cx:C,cy:C,r:88},core);
+var coreR=new Ribbon(core);coreR.render({cx:C,cy:C-22,w:62,h:64,lx:C,ly0:C,ly1:C,sw0:12.8,sw1:2},0,1);
+el("text",{x:C,y:C+40,"text-anchor":"middle"},core).textContent="SKMP";
+el("text",{class:"sub",x:C,y:C+58,"text-anchor":"middle"},core).textContent="ONE GROUP";
 var nd=names.map(function(n,i){
   var g=el("g",{class:"nd",style:"--c:"+tint[i]},ring),x=pos[i][0],y=pos[i][1];
   var w=el("g",{class:"wrap",style:"transition-delay:"+(i*70)+"ms"},g);
