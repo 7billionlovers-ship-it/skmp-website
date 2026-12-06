@@ -10,10 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skmp.asrdistributors.com.au/">
 <meta name="theme-color" content="#030B1F">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=8">
 <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="s-orange.webp" as="image">
+<link rel="preload" href="s-orange.webp?v=8" as="image">
 <style>
 @font-face{font-family:"Bricolage";src:url(bricolage.woff2) format("woff2");font-weight:600 800;font-stretch:84% 100%;font-display:swap}
 @font-face{font-family:"Instrument";src:url(instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -76,7 +76,7 @@ img,svg{display:block}
 .hl-in .l2{clip-path:inset(0 100% 100% 0);transform:translate(-4%,0);transition-delay:.3s}
 .hl-in .l3{clip-path:inset(0 0 0 100%);transform:translate(9%,5%);transition-delay:.7s}
 .loaded .hl-in img{clip-path:inset(0 0 0 0);transform:none;opacity:1}
-.hl-in .shine{position:absolute;inset:0;-webkit-mask:url(s-mark.webp) center/100% 100% no-repeat;mask:url(s-mark.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%) no-repeat;background-size:260% 100%;background-position:140% 0;opacity:0}
+.hl-in .shine{position:absolute;inset:0;-webkit-mask:url(s-mark.webp?v=8) center/100% 100% no-repeat;mask:url(s-mark.webp?v=8) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%) no-repeat;background-size:260% 100%;background-position:140% 0;opacity:0}
 .loaded .hl-in .shine{opacity:1;animation:shine 5s 1.9s ease-in-out infinite}
 @keyframes shine{0%{background-position:140% 0}45%,100%{background-position:-60% 0}}
 .hero-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-46%);width:min(47vw,680px);will-change:transform,opacity}
@@ -298,7 +298,7 @@ img,svg{display:block}
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="SKMP One Group, back to top"><img src="logo-white.webp" alt="SKMP One Group" width="900" height="258"></a>
+  <a class="brand" href="#top" aria-label="SKMP One Group, back to top"><img src="logo-white.webp?v=8" alt="SKMP One Group" width="900" height="258"></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
   <nav class="nav-links" id="navLinks" aria-label="Main">
     <a href="#group">The group</a>
@@ -315,7 +315,7 @@ img,svg{display:block}
   <span id="group" style="position:absolute;top:62%"></span>
   <div class="stage dots" id="heroStage">
     <svg class="ribbon" id="heroSvg" aria-hidden="true"></svg>
-    <div class="hlogo" id="hlogo" aria-hidden="true"><div class="hl-in"><img class="l3" src="s-green.webp" alt=""><img class="l2" src="s-orange.webp" alt=""><img class="l1" src="s-blue.webp" alt=""><i class="shine"></i></div></div>
+    <div class="hlogo" id="hlogo" aria-hidden="true"><div class="hl-in"><img class="l3" src="s-green.webp?v=8" alt=""><img class="l2" src="s-orange.webp?v=8" alt=""><img class="l1" src="s-blue.webp?v=8" alt=""><i class="shine"></i></div></div>
     <div class="hero-copy" id="heroCopy">
       <h1 class="display"><span class="l"><i>One group.</i></span><span class="l"><i>Six ways</i></span><span class="l"><i>to grow.</i></span></h1>
       <p>SKMP is the parent company of six businesses. Two keep businesses supplied. Four build people's skills, technology and wellbeing.</p>
@@ -323,7 +323,7 @@ img,svg{display:block}
     </div>
     <div class="scroll-cue" id="cue">Scroll to unfold the group</div>
     <div class="org" id="org">
-      <div class="parent" id="orgParent"><img src="logo-white.webp" alt="SKMP One Group, the parent company" width="900" height="258"></div>
+      <div class="parent" id="orgParent"><img src="logo-white.webp?v=8" alt="SKMP One Group, the parent company" width="900" height="258"></div>
       <div class="cap a display" id="capA">One parent,</div>
       <div class="cap b display" id="capB">six divisions.</div>
       <a class="node" href="#asr" data-s="s"><i class="nb"></i><span class="nt"><b>ASR Distributors</b><span>Lubricants, industrial supplies and eco care products</span></span></a>
@@ -457,7 +457,7 @@ img,svg{display:block}
       <div class="floor"></div><div class="aura"></div>
       <canvas id="globe"></canvas>
       <svg id="orbSvg" viewBox="0 0 600 600"></svg>
-      <div class="hub" id="hub"><img src="s-mark.webp" alt="" width="1100" height="874"><b>SKMP</b><span>ONE GROUP</span><em>Supply, learning, technology and wellbeing</em></div>
+      <div class="hub" id="hub"><img src="s-mark.webp?v=8" alt="" width="2000" height="1588"><b>SKMP</b><span>ONE GROUP</span><em>Supply, learning, technology and wellbeing</em></div>
     </div>
   </div>
 </section>
@@ -494,14 +494,14 @@ img,svg{display:block}
       <p class="sub">One relationship opens up all six divisions. Tell us what you need and we will bring in the right team.</p>
       <div class="row"><a class="btn" href="mailto:info@skmp.com.au">Email info@skmp.com.au</a><a class="btn ghost" href="tel:+61370796319">Call 03 7079 6319</a></div>
     </div>
-    <div class="mark" aria-hidden="true"><svg id="footSvg" viewBox="0 0 280 222"></svg><img id="footImg" src="s-mark.webp" alt=""></div>
+    <div class="mark" aria-hidden="true"><svg id="footSvg" viewBox="0 0 280 222"></svg><img id="footImg" src="s-mark.webp?v=8" alt=""></div>
   </div>
   <div class="offices">
     <div><h3>SKMP head office</h3><p>35/34 Queens Road<br>Melbourne VIC 3004</p><a href="tel:+61370796319">03 7079 6319</a><a href="mailto:info@skmp.com.au">info@skmp.com.au</a></div>
     <div><h3>ASR Distributors</h3><p>Level 1, 44 Watton St<br>Werribee VIC 3030</p><a href="tel:+61370796319">03 7079 6319</a><a href="mailto:sales@asrdistributors.com.au">sales@asrdistributors.com.au</a><a href="https://www.asrdistributors.com.au" target="_blank" rel="noopener">asrdistributors.com.au</a></div>
     <div><h3>Divisions</h3><a href="#asr">ASR Distributors</a><a href="#procurement">SKMP Procurement</a><a href="#education">SKMP Education</a><a href="#ai">SKMP AI &amp; Software</a><a href="#training">SKMP Training &amp; Workshops</a><a href="#mental-health">SKMP Mental Health</a></div>
   </div>
-  <div class="legal"><img src="logo-white.webp" alt="SKMP One Group" width="900" height="258"><span>&copy; <span id="yr">2026</span> SKMP One Group. All rights reserved.</span><a href="#top" style="color:inherit">Back to top</a></div>
+  <div class="legal"><img src="logo-white.webp?v=8" alt="SKMP One Group" width="900" height="258"><span>&copy; <span id="yr">2026</span> SKMP One Group. All rights reserved.</span><a href="#top" style="color:inherit">Back to top</a></div>
 </footer>
 <script>
 (function(){
@@ -821,4 +821,4 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lay
 </body>
 </html>
 
-<!-- build 7 -->
+<!-- build 8 -->
