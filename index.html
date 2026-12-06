@@ -298,7 +298,7 @@ img,svg{display:block}
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="SKMP One Group, back to top"><img src="logo-white.webp" alt="SKMP One Group" width="760" height="218"></a>
+  <a class="brand" href="#top" aria-label="SKMP One Group, back to top"><img src="logo-white.webp" alt="SKMP One Group" width="900" height="258"></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
   <nav class="nav-links" id="navLinks" aria-label="Main">
     <a href="#group">The group</a>
@@ -323,7 +323,7 @@ img,svg{display:block}
     </div>
     <div class="scroll-cue" id="cue">Scroll to unfold the group</div>
     <div class="org" id="org">
-      <div class="parent" id="orgParent"><img src="logo-white.webp" alt="SKMP One Group, the parent company" width="760" height="218"></div>
+      <div class="parent" id="orgParent"><img src="logo-white.webp" alt="SKMP One Group, the parent company" width="900" height="258"></div>
       <div class="cap a display" id="capA">One parent,</div>
       <div class="cap b display" id="capB">six divisions.</div>
       <a class="node" href="#asr" data-s="s"><i class="nb"></i><span class="nt"><b>ASR Distributors</b><span>Lubricants, industrial supplies and eco care products</span></span></a>
@@ -457,7 +457,7 @@ img,svg{display:block}
       <div class="floor"></div><div class="aura"></div>
       <canvas id="globe"></canvas>
       <svg id="orbSvg" viewBox="0 0 600 600"></svg>
-      <div class="hub" id="hub"><img src="s-mark.webp" alt="" width="360" height="285"><b>SKMP</b><span>ONE GROUP</span><em>Supply, learning, technology and wellbeing</em></div>
+      <div class="hub" id="hub"><img src="s-mark.webp" alt="" width="1100" height="874"><b>SKMP</b><span>ONE GROUP</span><em>Supply, learning, technology and wellbeing</em></div>
     </div>
   </div>
 </section>
@@ -501,7 +501,7 @@ img,svg{display:block}
     <div><h3>ASR Distributors</h3><p>Level 1, 44 Watton St<br>Werribee VIC 3030</p><a href="tel:+61370796319">03 7079 6319</a><a href="mailto:sales@asrdistributors.com.au">sales@asrdistributors.com.au</a><a href="https://www.asrdistributors.com.au" target="_blank" rel="noopener">asrdistributors.com.au</a></div>
     <div><h3>Divisions</h3><a href="#asr">ASR Distributors</a><a href="#procurement">SKMP Procurement</a><a href="#education">SKMP Education</a><a href="#ai">SKMP AI &amp; Software</a><a href="#training">SKMP Training &amp; Workshops</a><a href="#mental-health">SKMP Mental Health</a></div>
   </div>
-  <div class="legal"><img src="logo-white.webp" alt="SKMP One Group" width="760" height="218"><span>&copy; <span id="yr">2026</span> SKMP One Group. All rights reserved.</span><a href="#top" style="color:inherit">Back to top</a></div>
+  <div class="legal"><img src="logo-white.webp" alt="SKMP One Group" width="900" height="258"><span>&copy; <span id="yr">2026</span> SKMP One Group. All rights reserved.</span><a href="#top" style="color:inherit">Back to top</a></div>
 </footer>
 <script>
 (function(){
@@ -630,6 +630,7 @@ function renderHero(p){
   nodes.forEach(function(n,i){
     var b=easeOut(clamp((p-.4-i*.035)/.16));
     branches[i].setAttribute("stroke-dashoffset",1-b);bglow[i].setAttribute("stroke-dashoffset",1-b);
+    branches[i].style.visibility=bglow[i].style.visibility=b>0?"visible":"hidden";
     bflow[i].style.opacity=clamp((b-.9)/.1)*.9;
     var a=clamp((b-.6)/.4);n.style.opacity=a;
     n.style.transform=(fan?"translateX(-50%) ":"")+"scale("+(.7+.3*easeOut(a))+")";
@@ -820,4 +821,4 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lay
 </body>
 </html>
 
-<!-- build 5 -->
+<!-- build 6 -->
